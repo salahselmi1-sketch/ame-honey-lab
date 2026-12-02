@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="honey_gold">#FFD4A017</color>
+    <color name="honey_amber">#FFB8740E</color>
+    <color name="honey_black">#FF111111</color>
+    <color name="honey_bg">#FFFFFBF2</color>
+    <color name="ic_bg">#FF111111</color>
+</resources>

@@ -1,0 +1,51 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests (science core + app)
+        run: |
+          chmod +x gradlew
+          ./gradlew :core:test :app:testDebugUnitTest --stacktrace
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk AME-Honey-Lab-${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AME-Honey-Lab-apk
+          path: AME-Honey-Lab-*.apk
+
+      - name: Publish release (direct download link for the phone)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: AME Honey Lab build ${{ github.run_number }}
+          files: AME-Honey-Lab-*.apk
+          body: |
+            Debug-signed APK built automatically by GitHub Actions.
+            تثبيت: نزّل ملف APK على الهاتف وافتحه (اسمح بالتثبيت من مصادر غير معروفة).

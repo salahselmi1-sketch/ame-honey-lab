@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hexagon honeycomb cell with a drop -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFD4A017" android:pathData="M54,22 L81,37.5 L81,68.5 L54,84 L27,68.5 L27,37.5 Z" />
+    <path android:fillColor="#FF111111" android:pathData="M54,36 C60,46 66,52 66,60 C66,67 60.6,72 54,72 C47.4,72 42,67 42,60 C42,52 48,46 54,36 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M49,60 C49,56 51,53 52.5,51 L53.5,52 C52.5,54 51.5,57 51.5,60 Z" />
+</vector>

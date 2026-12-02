@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat parent is required for per-app language support on Android < 13 -->
+    <style name="Theme.HoneyLab" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/honey_bg</item>
+        <item name="android:statusBarColor">@color/honey_black</item>
+        <item name="colorPrimary">@color/honey_gold</item>
+        <item name="colorAccent">@color/honey_amber</item>
+    </style>
+</resources>
