@@ -18,6 +18,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Only Arabic and English resources are packaged.
         resourceConfigurations += listOf("en", "ar")
+        // Phones only (Redmi and other ARM devices): keeps the APK smaller
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     buildTypes {
