@@ -186,8 +186,8 @@ object DeviceCapabilities {
                 val caps = ch.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)?.toList().orEmpty()
                 if (CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR in caps) manual = true
                 if (CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_CONSTRAINED_HIGH_SPEED_VIDEO in caps) {
-                    val ranges = ch.get(CameraCharacteristics.CONTROL_AVAILABLE_HIGH_SPEED_VIDEO_FPS_RANGES)
-                    val mx = ranges?.maxOfOrNull { it.upper } ?: 0
+                    val map = ch.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+                    val mx = map?.highSpeedVideoFpsRanges?.maxOfOrNull { r -> r.upper as Int } ?: 0
                     if (mx > 0) slowMo = "$mx fps"
                 }
                 camDetails.append("#$id facing=$facing; ")
