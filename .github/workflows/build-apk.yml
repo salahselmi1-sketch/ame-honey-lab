@@ -32,7 +32,7 @@ jobs:
           ./gradlew :core:test :app:testDebugUnitTest --stacktrace
 
       - name: Build release APK
-        run: ./gradlew :app:assembleRelease --stacktrace
+        run: ./gradlew :app:assembleRelease :diag:assembleRelease --stacktrace
 
       - name: Verify APK (signature + alignment)
         run: |
@@ -42,7 +42,9 @@ jobs:
           $BT/aapt2 dump badging app/build/outputs/apk/release/app-release.apk | head -20
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk AME-Honey-Lab-${{ github.run_number }}.apk
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk AME-Honey-Lab-${{ github.run_number }}.apk
+          cp diag/build/outputs/apk/release/diag-release.apk AME-Install-Check.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -54,7 +56,9 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: AME Honey Lab build ${{ github.run_number }}
-          files: AME-Honey-Lab-*.apk
+          files: |
+            AME-Honey-Lab-*.apk
+            AME-Install-Check.apk
           body: |
             Signed release APK built automatically by GitHub Actions.
             تثبيت: نزّل ملف APK على الهاتف وافتحه (اسمح بالتثبيت من مصادر غير معروفة).

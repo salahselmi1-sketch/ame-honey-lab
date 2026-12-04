@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "AMEHoneyLab"
-include(":app", ":core")
+include(":app", ":core", ":diag")

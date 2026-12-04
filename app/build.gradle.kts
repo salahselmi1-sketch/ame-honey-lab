@@ -13,8 +13,8 @@ android {
         applicationId = "ps.ame.honeylab"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Only Arabic and English resources are packaged.
         resourceConfigurations += listOf("en", "ar")
@@ -54,7 +54,11 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     lint { checkReleaseBuilds = false; abortOnError = false }
-    packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    packaging {
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        // Compressed native libs extracted at install time: most compatible with all installers/devices
+        jniLibs.useLegacyPackaging = true
+    }
 }
 
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
