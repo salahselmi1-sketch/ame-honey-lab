@@ -34,6 +34,13 @@ jobs:
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
+      - name: Verify APK (signature + alignment)
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -c -P 16 -v 4 app/build/outputs/apk/debug/app-debug.apk | tail -3
+          $BT/apksigner verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
+          $BT/aapt2 dump badging app/build/outputs/apk/debug/app-debug.apk | head -20
+
       - name: Rename APK
         run: cp app/build/outputs/apk/debug/app-debug.apk AME-Honey-Lab-${{ github.run_number }}.apk
 
