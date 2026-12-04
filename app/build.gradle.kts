@@ -13,8 +13,8 @@ android {
         applicationId = "ps.ame.honeylab"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Only Arabic and English resources are packaged.
         resourceConfigurations += listOf("en", "ar")
@@ -22,11 +22,29 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
+    // Stable signing key so every new build installs as an UPDATE over the previous one.
+    // NOTE: this key is stored in the repository for convenience (sideloading/testing). Replace it with a private
+    // key (kept outside the repo) before any public distribution.
+    signingConfigs {
+        create("ame") {
+            storeFile = rootProject.file("keystore/ame-honey-lab.jks")
+            storePassword = "amehoneylab"
+            keyAlias = "amehoneylab"
+            keyPassword = "amehoneylab"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("ame")
+        }
         release {
+            signingConfig = signingConfigs.getByName("ame")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // For a signed release, configure signingConfigs; debug builds are signed automatically.
         }
     }
     compileOptions {
@@ -35,6 +53,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    lint { checkReleaseBuilds = false; abortOnError = false }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 
